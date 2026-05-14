@@ -3,8 +3,15 @@
 import { deleteSite } from "../actions";
 
 export default function DeleteButton({ siteName }: { siteName: string }) {
+  async function handleDelete(formData: FormData) {
+    const result = await deleteSite(formData);
+    if (result?.error) {
+      alert(result.error);
+    }
+  }
+
   return (
-    <form action={deleteSite} style={{ flex: 1 }}>
+    <form action={handleDelete} style={{ flex: 1 }}>
       <input type="hidden" name="name" value={siteName} />
       <button 
         type="submit"
